@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* Page nav */
+.login-page {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 30px;
+}
+.login-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  width: 320px;
+  box-shadow: 0 6px 18px rgba(29,31,32,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.login-card h2 {
+  margin: 0 0 6px;
+  color: var(--bg-1);
+}
+
+/* When the light theme is active, ensure the login heading is readable on white cards */
+.light-theme .login-card h2 {
+  color: #0f172a;
+}
+.login-card input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+.login-card label { font-weight: 600; }
+
+.user-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.btn.small { padding: 6px 8px; font-size: 13px; }
+
+/* Page nav */
+.page-nav {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.nav-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6eef8;
+  color: #243044;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(16,24,40,0.04);
+  cursor: pointer;
+}
+.nav-btn:hover { background: #f8fbff; transform: translateY(-1px); }
+.nav-btn:focus { outline: 3px solid rgba(59,130,246,0.12); }
+.nav-btn.logout { border-color: #fee2e2; background: #fff7f7; color: #b91c1c; }
+
+/* Header / user row */
+.user-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+.user-info { font-size:14px; color: #e6eef8; }
+.user-actions { display:flex; gap:10px; align-items:center; }
+.user-actions .nav-btn { padding:8px 12px; }
+.user-actions .nav-btn.logout:hover { background:#ffecec; }
+
+.settings-page h2, .history-page h2 { margin-top: 6px; }
+
+.error-msg { color: #b00020; background: #fff1f1; padding: 8px 10px; border-radius: 6px; margin-bottom: 8px; }
+
+:root{
+  --bg-1: #0f172a; /* deep navy */
+  --bg-2: #071029; /* dark gradient end */
+  --card: rgba(255,255,255,0.04);
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-2: #7c3aed;
+  --success: #10b981;
+  --danger: #ef4444;
+}
+
+/* Light theme overrides */
+.light-theme {
+  --bg-1: #f8fafc;
+  --bg-2: #eef2ff;
+  --card: rgba(15,23,42,0.03);
+  --muted: #516672;
+  --accent: #2563eb;
+  --accent-2: #6d28d9;
+  --success: #059669;
+  --danger: #dc2626;
+}
+
+/* Page background */
+html,body,#root{ height:100%; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #07122a 0%, #071d30 40%, #071b2a 100%);
+  color: #e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.container {
+  padding: 36px;
+  max-width: 1100px;
+  margin: 24px auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+.form-section {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.visual-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+@media (min-width: 700px) {
+  .visual-section {
+    flex-direction: column;
+  }
+}
+
+/* Currency selector styles */
+.currency-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.currency-label {
+  font-weight: 600;
+  color: var(--muted);
+}
+.currency-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.02);
+  color: #e6eef8;
+}
+.currency-select:focus {
+  outline: none;
+  border-color: rgba(96,165,250,0.6);
+  box-shadow: 0 4px 18px rgba(96,165,250,0.06);
+}
+
+/* Budget and income input styling */
+.budget-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.budget-container label {
+  min-width: 220px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.budget-input {
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 8px;
+  width: 180px;
+  background: rgba(255,255,255,0.02);
+  color: #e6eef8;
+}
+.budget-input:focus {
+  outline: none;
+  border-color: rgba(96,165,250,0.6);
+  box-shadow: 0 6px 20px rgba(96,165,250,0.06);
+}
+
+/* Global layout and header */
+.container h1 {
+  margin: 0 0 18px;
+  font-size: 26px;
+  letter-spacing: -0.2px;
+  color: #f8fafc;
+}
+
+/* Login page headings should match the outside background */
+.login-page h1, .login-page .container h1 {
+  color: var(--bg-1);
+}
+
+/* Cards */
+.summary-container {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.5);
+  border: 1px solid rgba(255,255,255,0.02);
+  flex: 1;
+}
+/* New layout: two-column summary where income and balance stack vertically */
+.summary-col { display:flex; flex-direction:column; gap:14px; flex: 1; min-width: 0; }
+
+/* Make sure expense card doesn't become too narrow */
+.summary-col .card { width: 100%; }
+
+@media (max-width: 900px) {
+  .summary-container { flex-direction: column; }
+  .summary-col { width: 100%; }
+}
+.card-head { display:flex; align-items:center; gap:10px; }
+.card-icon { font-size:20px; }
+.card h3 { margin: 0; font-size: 14px; color: var(--muted); }
+.card .amount { margin-top: 10px; font-size: 20px; font-weight: 700; color: #f8fafc; }
+.card.expense { border-left: 4px solid rgba(239,68,68,0.9); }
+.card.income { border-left: 4px solid rgba(16,185,129,0.95); }
+.card.balance { border-left: 4px solid rgba(59,130,246,0.95); }
+.over-note { display:block; margin-top:8px; color:#b45309; }
+
+/* Tracker grid layout */
+.tracker-grid { display: grid; grid-template-columns: 1fr 1.4fr 0.9fr; gap: 16px; align-items:start; }
+.tracker-panel { display:flex; flex-direction:column; gap:12px; }
+.history-panel {
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(34,47,62,0.04);
+  color: #ffffff; /* make history content text white for legibility */
+}
+
+/* Ensure buttons/icons inside history panel use readable white color */
+.history-panel .delete-btn { color: rgba(255,255,255,0.95); }
+
+/* History page overall text fallback */
+.history-page { color: #ffffff; }
+
+/* Make list items in history show white text */
+.history-panel .list li,
+.history-page .list li {
+  color: #ffffff;
+}
+
+/* Buttons */
+.btn {
+  background: linear-gradient(180deg,var(--accent), var(--accent-2));
+  color: #07203a;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(124,58,237,0.12);
+}
+.btn:hover { transform: translateY(-1px); filter:brightness(1.03); }
+.btn.small { background: transparent; color: #e6eef8; padding:6px 8px; border-radius:8px; box-shadow:none; border:1px solid rgba(255,255,255,0.04); }
+
+/* Form controls */
+.form-control { margin-bottom: 12px; display:flex; flex-direction:column; }
+.form-control label { font-weight:600; margin-bottom:6px; color: var(--muted); }
+.form-control input, .form-control select { padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); background: rgba(255,255,255,0.02); color: #e6eef8; }
+
+/* Transaction list */
+.list { list-style:none; padding:0; margin:0; }
+.list li { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border-radius:10px; margin-bottom:10px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.02); }
+.list li.plus { border-left:6px solid rgba(16,185,129,0.9); }
+.list li.minus { border-left:6px solid rgba(239,68,68,0.9); }
+.delete-btn { background: transparent; border: none; color: rgba(255,255,255,0.7); cursor:pointer; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .tracker-grid { grid-template-columns: 1fr; }
+}
+
+/* Settings page: ensure labels and inputs are readable when light theme is active */
+/* Settings page: make labels and inputs use the page background color (dark blue) */
+.settings-page .form-control label,
+.settings-page .budget-container label {
+  color: var(--bg-1);
+}
+.settings-page .form-control input,
+.settings-page .budget-input,
+.settings-page .form-control select {
+  color: var(--bg-1);
+  background: transparent;
+  border-color: rgba(15,23,42,0.06);
+}
+.settings-page .form-control input::placeholder,
+.settings-page .budget-input::placeholder {
+  color: var(--bg-1);
+}
+
+/* App footer shown on every page */
+.app-footer {
+  color: #ffffff;
+  text-align: center;
+  margin-top: 22px;
+  padding: 10px 0;
+  font-size: 13px;
+  opacity: 0.95;
+}
+
+/* When using light theme, keep the footer white for visibility */
+.light-theme .app-footer { color: #ffffff; }
+
+/* Strong mobile-first vertical layout for Settings page */
+@media (max-width: 600px) {
+  .settings-page {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    padding: 8px;
+    width: 100%;
+  }
+
+  .settings-page > * { width: 100%; }
+
+  /* Stack rows vertically and ensure full-width inputs */
+  .settings-page .currency-row,
+  .settings-page .budget-container,
+  .settings-page .form-control {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .settings-page .budget-container label,
+  .settings-page .form-control label,
+  .settings-page .currency-label {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 4px;
+    color: var(--bg-1);
+    font-size: 14px;
+  }
+
+  .currency-select,
+  .budget-input,
+  .settings-page .form-control input,
+  .settings-page .form-control select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+  }
+
+  /* Make primary buttons full width and compact */
+  .settings-page .btn, .btn { width: 100%; }
+
+  /* Reduce container padding so content fits phones */
+  .container { padding-left: 12px; padding-right: 12px; }
+
+  /* Ensure login card fits */
+  .login-card { width: 100%; max-width: 420px; }
+}
+/* Tracker page: History text in dark blue for visibility */
+.history-panel {
+  background: #fff; /* keep white background */
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(34,47,62,0.04);
+  color: #1e3a8a; /* dark blue text for all content */
+}
+
+/* Make list items inside history panel dark blue */
+.history-panel .list li,
+.history-page .list li {
+  color: #1e3a8a; /* dark blue */
+}
+
+/* Ensure buttons/icons inside history panel are visible */
+.history-panel .delete-btn {
+  color: #1e3a8a; /* dark blue */
+}
+
+/* Fallback for entire history page text */
+.history-page {
+  color: #1e3a8a; /* dark blue */
+}
